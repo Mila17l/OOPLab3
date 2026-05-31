@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Редактировать исполнитель</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f0f2f5; }
+        .container { max-width: 500px; margin: 0 auto; background: white; padding: 25px; border-radius: 12px; }
+        h1 { color: #667eea; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px; }
+        button { margin-top: 20px; background: #667eea; color: white; padding: 10px; border: none; border-radius: 6px; cursor: pointer; width: 100%; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>✏️ Редактировать исполнитель</h1>
+    <form th:action="@{/actuator/update}" method="post">
+        <input type="hidden" name="deviceId" th:value="${actuator.deviceId}">
+        <input type="hidden" name="roomId" th:value="${roomId}">
+        
+        <label>Название:</label>
+        <input type="text" name="name" th:value="${actuator.name}" required>
+        
+        <label>Тип воздействия:</label>
+        <select name="impactType" required>
+            <option value="Освещение" th:selected="${actuator.impactType == 'Освещение'}">Освещение</option>
+            <option value="Вентиляция" th:selected="${actuator.impactType == 'Вентиляция'}">Вентиляция</option>
+            <option value="Отопление" th:selected="${actuator.impactType == 'Отопление'}">Отопление</option>
+            <option value="Охлаждение" th:selected="${actuator.impactType == 'Охлаждение'}">Охлаждение</option>
+            <option value="Увлажнение" th:selected="${actuator.impactType == 'Увлажнение'}">Увлажнение</option>
+        </select>
+        
+        <label>Потребление (Вт):</label>
+        <input type="number" step="0.1" name="powerConsumption" th:value="${actuator.powerConsumption}">
+        
+        <label>Мощность (%):</label>
+        <input type="number" step="1" name="power" th:value="${actuator.power}">
+        
+        <label>Режим:</label>
+        <select name="mode">
+            <option value="day" th:selected="${actuator.mode == 'day'}">Дневной</option>
+            <option value="night" th:selected="${actuator.mode == 'night'}">Ночной</option>
+        </select>
+        
+        <label>Комната:</label>
+        <select name="newRoomId">
+            <option th:each="room : ${rooms}" th:value="${room.roomId}" th:text="${room.roomName}" th:selected="${actuator.room != null && actuator.room.roomId == room.roomId}"></option>
+        </select>
+        
+        <button type="submit">💾 Сохранить</button>
+    </form>
+    <a th:href="@{/room/{id}(id=${roomId})}">← Назад</a>
+</div>
+</body>
+</html>

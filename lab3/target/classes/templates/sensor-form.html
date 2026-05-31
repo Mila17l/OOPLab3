@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавить сенсор</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f0f2f5; }
+        .container { max-width: 500px; margin: 0 auto; background: white; padding: 25px; border-radius: 12px; }
+        h1 { color: #667eea; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ddd; border-radius: 4px; }
+        button { margin-top: 20px; background: #667eea; color: white; padding: 10px; border: none; border-radius: 6px; cursor: pointer; width: 100%; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>➕ Добавить сенсор</h1>
+    <form th:action="@{/sensor/save}" method="post">
+        <input type="hidden" name="roomId" th:value="${roomId}">
+        
+        <label>Название:</label>
+        <input type="text" name="name" th:value="${sensor.name}" required>
+        
+        <label>Тип:</label>
+        <select name="sensorType" required>
+            <option value="Температура" th:selected="${sensor.sensorType == 'Температура'}">Температура</option>
+            <option value="Влажность" th:selected="${sensor.sensorType == 'Влажность'}">Влажность</option>
+            <option value="Давление" th:selected="${sensor.sensorType == 'Давление'}">Давление</option>
+            <option value="Движение" th:selected="${sensor.sensorType == 'Движение'}">Движение</option>
+            <option value="Газ" th:selected="${sensor.sensorType == 'Газ'}">Газ</option>
+            <option value="Дым" th:selected="${sensor.sensorType == 'Дым'}">Дым</option>
+        </select>
+        
+        <label>Потребление (Вт):</label>
+        <input type="number" step="0.1" name="powerConsumption" th:value="${sensor.powerConsumption}">
+        
+        <label>Частота опроса (сек):</label>
+        <input type="number" name="pollingFrequency" th:value="${sensor.pollingFrequency}"> 
+        
+        <button type="submit">💾 Сохранить</button>
+    </form>
+    <a th:href="@{/room/{id}(id=${roomId})}">← Назад</a>
+</div>
+</body>
+</html>
